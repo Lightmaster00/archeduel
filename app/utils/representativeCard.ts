@@ -19,9 +19,6 @@ const RARITY_ORDER = [
   'Common'
 ] as const
 
-/** Order: Extra (2) → Main (2) → Spell (2) → Trap (2). */
-export const REPRESENTATIVE_EXTRA_COUNT = 2
-
 function normalize (s: string): string {
   return s
     .toLowerCase()

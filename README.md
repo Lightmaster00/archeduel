@@ -35,7 +35,7 @@ npm run preview
 ## Structure
 
 - `app/composables/` : `useYgoApi`, `useTournament`, `useTournamentState`
-- `app/utils/` : Elo, matchmaking, sélection de la carte représentative, état, CSV, **cache d'images IndexedDB** (`imageCache.ts`)
+- `app/utils/` : Elo, matchmaking, sélection de la carte représentative, état, CSV
 - `app/types/` : types Tournoi et API
 - `app/pages/index.vue` : page unique (phase 1, phase 2, Top 10)
 

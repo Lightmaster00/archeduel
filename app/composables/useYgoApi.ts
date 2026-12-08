@@ -194,20 +194,6 @@ export async function fetchAndAnalyzeArchetypes (): Promise<IntelligenceResult> 
 // Fetch cards for a specific archetype (for display: modal, tournament)
 // ═══════════════════════════════════════════════════════════════════════
 
-export async function fetchCardsByNames (names: string[]): Promise<YgoCard[]> {
-  const unique = [...new Set(names)].filter(Boolean).map(n => n.trim())
-  if (!unique.length) return []
-  const query = unique.map(n => encodeURIComponent(n)).join('|')
-  const url = `${CARDINFO_URL}?name=${query}&format=${TCG_FORMAT}${langParam()}`
-  try {
-    const res = await $fetch<CardInfoApiResponse>(url)
-    const data = res?.data ?? []
-    return Array.isArray(data) ? data : [data]
-  } catch {
-    return []
-  }
-}
-
 /**
  * Fetch cards for a single archetype (API + strict filtering).
  * Uses format=TCG only: OCG-only archetypes return 0 cards and are later removed
@@ -395,14 +381,4 @@ export function prefetchRepresentativesForArchetypes (names: string[]): void {
   for (const name of names) {
     loadRepresentativesForArchetype(name).catch(() => { /* ignore */ })
   }
-}
-
-export async function loadRepresentativeForArchetype (
-  archetypeName: string
-): Promise<{ imageUrl: string; representativeCardId: number } | null> {
-  const res = await loadRepresentativesForArchetype(archetypeName)
-  const cards = res?.representativeCards ?? []
-  if (!cards.length) return null
-  const cur = cards[res?.representativeIndex ?? 0] ?? cards[0]!
-  return cur ? { imageUrl: cur.imageUrl, representativeCardId: cur.id } : null
 }

@@ -12,13 +12,11 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "nuxt": "^4.3.0",
-    "vue": "^3.5.27",
-    "vue-router": "^4.6.4"
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.47"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.16.0",
-    "@vue/test-utils": "^2.4.6",
-    "vitest": "^2.1.8"
+    "vitest": "^4.1.12"
   }
 }
